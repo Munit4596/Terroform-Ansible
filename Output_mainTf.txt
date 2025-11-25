@@ -1,0 +1,286 @@
+PS C:\Temp\Terraform_Ansible\TravelMemory-main> terraform apply
+
+Terraform used the selected providers to generate the following execution plan.  
+Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_eip.nat_eip will be created
+  + resource "aws_eip" "nat_eip" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "eu-central-1"
+      + tags                 = {
+          + "Name" = "Terraform-nat-eip"
+        }
+      + tags_all             = {
+          + "Name" = "Terraform-nat-eip"
+        }
+    }
+
+  # aws_internet_gateway.igw will be created
+  + resource "aws_internet_gateway" "igw" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "eu-central-1"
+      + tags     = {
+          + "Name" = "Terraform-igw"
+        }
+      + tags_all = {
+          + "Name" = "Terraform-igw"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # aws_nat_gateway.nat will be created
+  + resource "aws_nat_gateway" "nat" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + region                             = "eu-central-1"
+      + secondary_allocation_ids           = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "Name" = "Terraform-nat-gw"
+        }
+      + tags_all                           = {
+          + "Name" = "Terraform-nat-gw"
+        }
+    }
+
+  # aws_route.private_nat_route will be created
+  + resource "aws_route" "private_nat_route" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + id                     = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + nat_gateway_id         = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "eu-central-1"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+    }
+
+  # aws_route.public_internet_route will be created
+  + resource "aws_route" "public_internet_route" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + gateway_id             = (known after apply)
+      + id                     = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "eu-central-1"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+    }
+
+  # aws_route_table.private_rt will be created
+  + resource "aws_route_table" "private_rt" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "eu-central-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "Terraform-private-rt"
+        }
+      + tags_all         = {
+          + "Name" = "Terraform-private-rt"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # aws_route_table.public_rt will be created
+  + resource "aws_route_table" "public_rt" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "eu-central-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "Terraform-public-rt"
+        }
+      + tags_all         = {
+          + "Name" = "Terraform-public-rt"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # aws_route_table_association.private_assoc will be created
+  + resource "aws_route_table_association" "private_assoc" {
+      + id             = (known after apply)
+      + region         = "eu-central-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.public_assoc will be created
+  + resource "aws_route_table_association" "public_assoc" {
+      + id             = (known after apply)
+      + region         = "eu-central-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_subnet.private will be created
+  + resource "aws_subnet" "private" {
+      + arn                                            = (known after apply)     
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "eu-central-1a"
+      + availability_zone_id                           = (known after apply)     
+      + cidr_block                                     = "10.0.2.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)     
+      + ipv6_cidr_block_association_id                 = (known after apply)     
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)     
+      + private_dns_hostname_type_on_launch            = (known after apply)     
+      + region                                         = "eu-central-1"
+      + tags                                           = {
+          + "Name" = "private-subnet"
+        }
+      + tags_all                                       = {
+          + "Name" = "private-subnet"
+        }
+      + vpc_id                                         = (known after apply)     
+    }
+
+  # aws_subnet.public will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)     
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "eu-central-1a"
+      + availability_zone_id                           = (known after apply)     
+      + cidr_block                                     = "10.0.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)     
+      + ipv6_cidr_block_association_id                 = (known after apply)     
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)     
+      + private_dns_hostname_type_on_launch            = (known after apply)     
+      + region                                         = "eu-central-1"
+      + tags                                           = {
+          + "Name" = "public-subnet"
+        }
+      + tags_all                                       = {
+          + "Name" = "public-subnet"
+        }
+      + vpc_id                                         = (known after apply)     
+    }
+
+  # aws_vpc.main will be created
+  + resource "aws_vpc" "main" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.0.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "eu-central-1"
+      + tags                                 = {
+          + "Name" = "Terraform_VPC"
+        }
+      + tags_all                             = {
+          + "Name" = "Terraform_VPC"
+        }
+    }
+
+Plan: 12 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + private_subnet_id = (known after apply)
+  + public_subnet_id  = (known after apply)
+  + vpc_id            = (known after apply)
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+aws_vpc.main: Creating...
+aws_eip.nat_eip: Creating...
+aws_eip.nat_eip: Creation complete after 2s [id=eipalloc-00928ff7ecfdca58e]
+aws_vpc.main: Still creating... [00m10s elapsed]
+aws_vpc.main: Creation complete after 14s [id=vpc-0d1a7c87ff8098a4b]
+aws_internet_gateway.igw: Creating...
+aws_route_table.private_rt: Creating...
+aws_route_table.public_rt: Creating...
+aws_subnet.public: Creating...
+aws_subnet.private: Creating...
+aws_internet_gateway.igw: Creation complete after 2s [id=igw-061e9f68f4347ea6d]
+aws_subnet.private: Creation complete after 2s [id=subnet-0e29b0e7043c502de]
+aws_route_table.public_rt: Creation complete after 2s [id=rtb-0a0dd06f79819893d]
+aws_route.public_internet_route: Creating...
+aws_route_table.private_rt: Creation complete after 2s [id=rtb-0945d87cf00d8023f]
+aws_route_table_association.private_assoc: Creating...
+aws_route_table_association.private_assoc: Creation complete after 1s [id=rtbassoc-06918ae8f10133eea]
+aws_route.public_internet_route: Creation complete after 1s [id=r-rtb-0a0dd06f79819893d1080289494]
+aws_subnet.public: Still creating... [00m10s elapsed]
+aws_subnet.public: Creation complete after 12s [id=subnet-014d7d35ec971ed5b]
+aws_route_table_association.public_assoc: Creating...
+aws_nat_gateway.nat: Creating...
+aws_route_table_association.public_assoc: Creation complete after 1s [id=rtbassoc-01038500c93ee5f18]
+aws_nat_gateway.nat: Still creating... [00m10s elapsed]
+aws_nat_gateway.nat: Still creating... [00m20s elapsed]
+aws_nat_gateway.nat: Still creating... [00m30s elapsed]
+aws_nat_gateway.nat: Still creating... [00m40s elapsed]
+aws_nat_gateway.nat: Still creating... [00m50s elapsed]
+aws_nat_gateway.nat: Still creating... [01m00s elapsed]
+aws_nat_gateway.nat: Still creating... [01m10s elapsed]
+aws_nat_gateway.nat: Still creating... [01m20s elapsed]
+aws_nat_gateway.nat: Still creating... [01m30s elapsed]
+aws_nat_gateway.nat: Creation complete after 1m37s [id=nat-0ae78206ff7c29649]
+aws_route.private_nat_route: Creating...
+aws_route.private_nat_route: Creation complete after 1s [id=r-rtb-0945d87cf00d8023f1080289494]
+
+Apply complete! Resources: 12 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+private_subnet_id = "subnet-0e29b0e7043c502de"
+public_subnet_id = "subnet-014d7d35ec971ed5b"
+vpc_id = "vpc-0d1a7c87ff8098a4b"
